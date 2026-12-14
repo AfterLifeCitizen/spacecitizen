@@ -1,0 +1,151 @@
+#sound[aria-expanded=true]{color:var(--orange)}
+#sound{min-width:31px}
+#radio{position:fixed;right:var(--edge);top:calc(var(--top) + 60px);z-index:18;background:linear-gradient(140deg,rgba(18,26,37,.97),rgba(7,11,17,.98));border:1px solid #d5e5fb36;backdrop-filter:blur(24px);width:min(386px,92vw);max-height:calc(100dvh - var(--top) - 78px - env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;border-radius:15px;box-shadow:0 28px 95px #000b;padding:12px 21px 16px;scrollbar-width:thin;scrollbar-color:#50607866 transparent;animation:radio-in .24s cubic-bezier(.15,.55,.3,1)}
+@keyframes radio-in{from{opacity:0;transform:translateY(-8px)}}
+.radio-head,.radio-now,.transport,.timeline{display:flex;align-items:center}
+.radio-head .maker{font-size:.77rem;letter-spacing:.18em}
+.radio-head .slashes{height:.91em;width:4px;margin-right:13px;box-shadow:7px 0 var(--orange),14px 0 var(--orange)}
+#audioStatus{color:#bdcad8;margin-left:auto;font-size:.81rem}
+#closeRadio{margin:0 -10px 0 5px;width:40px;height:40px;color:#c7cfda}
+#closeRadio svg{width:20px}
+.radio-now{gap:15px;margin-top:8px;line-height:1.28}
+.radio-cover{width:65px;height:65px;flex-shrink:0;background:#141a25 var(--art-station) 63% 46%/cover;border-radius:7px;box-shadow:inset 0 0 0 1px #fff2}
+.radio-now b{display:block;font-size:1.19rem;letter-spacing:-.02em;text-wrap:pretty}
+#trackArtist{display:block;color:#b9c5d0;font-size:.95rem;margin-top:5px}
+.timeline{margin-top:7px;flex-wrap:wrap;justify-content:space-between;font-size:.8rem;color:#c2cddb;font-variant-numeric:tabular-nums}
+#radio input[type=range]{--fill:0%;width:100%;margin:0;height:30px;background:transparent;appearance:none;-webkit-appearance:none;cursor:pointer;min-width:0;touch-action:pan-y;accent-color:var(--orange)}
+#radio input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(to right,#ff8955 var(--fill),#ffffff36 var(--fill));height:4px;border-radius:3px}
+#radio input[type=range]::-moz-range-track{background:linear-gradient(to right,#ff8955 var(--fill),#ffffff36 var(--fill));height:4px;border-radius:3px}
+#radio input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;background:#fff;margin-top:-4px;width:12px;height:12px;border-radius:50%;box-shadow:0 1px 5px #0008}
+#radio input[type=range]::-moz-range-thumb{background:#fff;border:none;width:12px;height:12px;border-radius:50%}
+.timeline span{margin-top:-4px}
+.transport{justify-content:center;gap:15px;margin:-7px 0 9px}
+.transport button{height:44px;width:44px}
+.transport svg{width:22px;height:22px}
+#playSong{color:#131921;border-radius:50%;background:#ff8954;height:49px;width:49px}
+#playSong svg{stroke:none;fill:currentColor;width:23px;height:23px}
+#playSong:not([data-playing=true]) .stop,#playSong[data-playing=true] .go{display:none}
+.mix{display:grid;align-items:center;gap:6px;grid-template-columns:70px 1fr 44px;color:#d4dde7;font-size:.91rem;min-height:33px}
+.mix output{text-align:right;font-size:.82rem;font-variant-numeric:tabular-nums;color:#c0cddd}
+#queue{margin-top:10px;border-top:1px solid #fff2;padding-top:7px}
+#queue button{display:grid;text-align:left;width:100%;grid-template-columns:22px minmax(0,1fr) 40px;gap:6px;min-height:45px;padding:5px 7px;border-radius:6px;line-height:1.25;color:#eff4fa}
+#queue b{display:block;font-size:.93rem;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#queue span,#queue small{display:block;font-size:.795rem;color:#a8b7c8}
+#queue button>span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+#queue button[aria-current=true]{background:#ff80451a}
+#queue button[aria-current=true] b,#queue button[aria-current=true]>span:first-child{color:#ff9866}
+#queue button:hover{background:#fff1}
+#closeRadio:hover,.transport button:hover{color:#ff9e68}
+#playSong:hover{background:#ffb48c}
+@media(max-width:540px){#radio{padding:9px 16px 13px;right:4vw;top:calc(var(--top) + 50px);max-height:calc(100dvh - var(--top) - 69px - env(safe-area-inset-bottom))}.radio-now{margin-top:3px}.radio-cover{height:54px;width:54px}.radio-now b{font-size:1.06rem}.transport{margin-bottom:5px}#queue button{min-height:45px}}
+@media(max-height:570px) and (min-width:670px){#radio{width:min(685px,92vw);display:grid;grid-template-columns:1fr 1fr;column-gap:23px}.radio-head{grid-column:1/-1}#queue{grid-column:2;grid-row:2/7;margin:0;padding:0;border:none}#queue button{min-height:41px}}
+
+/* The marker stays an ordinary pinprick of light unless hovered or focused. */
+#starGate{z-index:6;position:absolute;left:72.4%;top:24.6%;transform:translate(-50%,-50%);width:36px;height:36px;isolation:isolate;border-radius:50%;transition:none;touch-action:manipulation}
+#starGate::before{content:'';position:absolute;display:block;width:2.5px;height:2.5px;background:#fff;border-radius:50%;box-shadow:0 0 2px #ffffff90;transition:box-shadow .3s,transform .28s}
+#starGate:focus-visible,#starGate:active{outline:none}
+#starGate:focus-visible::before,#starGate:active::before{transform:scale(1.7);box-shadow:0 0 5px 1.5px #fff,0 0 12px 4px #a5e0ffab}
+@media(hover:hover){#starGate:hover::before{transform:scale(1.7);box-shadow:0 0 5px 1px #fff,0 0 12px 4px #a5e0ffab}}
+@media(pointer:coarse){#starGate{width:44px;height:44px}}
+@media(max-aspect-ratio:1/1){#starGate{top:26.3%}}
+#photoHangar{background:none;will-change:opacity}
+#photoHangar img{will-change:transform;transform-origin:53% 50%}
+#photoHangar:before{content:'';position:absolute;inset:0;background:#03070c}
+#starGate,#port,#skyPort{-webkit-tap-highlight-color:transparent}
+#skyPort,#port,#portInterior,#orbitalPhoto,#dockHall{position:absolute;inset:0;overflow:hidden}
+#skyPort{z-index:0;pointer-events:none}
+#orbitalPhoto{background:#010309 var(--art-station) 59% 50%/cover;transform-origin:60% 48%;will-change:transform,opacity}
+#orbitalPhoto:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#030710aa,transparent 44%)}
+#dockHall{background:#030405 url(assets/hallway.webp) 64% 50%/cover;transform-origin:75% 50%;will-change:transform,opacity}
+#approachTitle{position:absolute;bottom:15%;left:var(--gutter);text-shadow:0 4px 18px #000b}
+#approachTitle strong{display:block;font-size:clamp(2.6rem,6.1vw,8rem);letter-spacing:-.05em;margin-top:12px}
+#skipApproach{position:absolute;right:var(--edge);bottom:var(--bottom);height:44px;z-index:8;color:#fafafa;font-size:.94rem;padding:0 11px;text-shadow:0 1px 5px #000}
+#port{z-index:7;isolation:isolate;display:flex;align-items:flex-start;overflow-y:auto;overscroll-behavior:contain;background:#030609;scrollbar-width:thin;touch-action:pan-y}
+#portInterior{position:fixed;z-index:-1;background:linear-gradient(180deg,#03060cdd,transparent 22%,transparent 73%,#03070bd9),linear-gradient(90deg,transparent 25%,#03080a17 38%,#03070bbd 66%,#03070bfa 99%),#05090e var(--art-arcade) 37% 50%/cover no-repeat;transform-origin:35% 45%}
+#portLinks{position:relative;width:min(36vw,570px);margin:auto 7vw auto auto;padding:calc(var(--top) + 81px) 0 max(42px,6vh);text-shadow:0 2px 19px #0006;isolation:isolate}
+#portLinks .maker{font-size:clamp(.8rem,1vw,1.04rem);letter-spacing:.18em;color:#ffab82}
+#portName{margin:clamp(17px,2.4vh,30px) 0 clamp(26px,4.2vh,60px);outline:none}
+#portName svg{width:100%;height:auto;fill:currentColor;stroke:none}
+#portLinks a{display:flex;align-items:center;text-decoration:none;gap:18px;line-height:1.28;transition:background .22s}
+#portLinks small{display:block;font-size:.875rem;letter-spacing:0;margin-top:4px;font-weight:400}
+#exchange{background:var(--orange);border-radius:8px;color:#190e08;padding:clamp(14px,2.2vh,20px) 22px;text-shadow:none}
+#exchange b{font-size:clamp(1.15rem,1.47vw,1.48rem);letter-spacing:-.022em}
+#exchange:hover{background:#ff9359}
+#portLinks a>svg:first-child{width:28px;height:28px}
+#portLinks a .elsewhere{margin-left:auto;width:19px;height:19px;flex-shrink:0}
+#frequencies{margin-top:clamp(15px,3.8vh,48px)}
+#frequencies a{padding:clamp(13px,1.92vh,24px) 12px;border-bottom:1px solid #e6effc40;font-size:clamp(1rem,1.29vw,1.36rem);letter-spacing:-.01em;font-weight:550}
+#frequencies a small{color:#bfccd9}
+#frequencies a:hover{background:#e2edfa0c}
+#frequencies a:hover .elsewhere{color:var(--orange)}
+#frequencies .elsewhere{color:#b4bfce}
+.discordMark{stroke:none;fill:currentColor}
+#dockActions{display:flex;align-items:center;gap:12px 20px;justify-content:space-between;margin-top:clamp(24px,4.6vh,52px);flex-wrap:wrap}
+#dockActions button{height:44px;gap:9px;font-size:.94rem}
+#dockActions button:hover{color:#ff9667}
+#dockActions #backBloom{border:1px solid #ffffff50;border-radius:24px;padding:0 18px}
+#dockActions svg{width:18px;height:18px}
+#stage.transit #head,#stage.transit #route,#stage.transit #chapters,#stage.transit #walkHint,#stage.transit #landing,#stage.transit #return,#stage.transit #motto,#stage.transit #walker{opacity:0!important;visibility:hidden!important}
+#stage.transit{touch-action:none}
+body:has(#stage.transit),body:has(#stage.moored){overflow:hidden}
+#stage.moored #port{pointer-events:auto}
+#stage.moored>#skyPort,#stage.moored>#vehicle,#stage.moored>#stars{visibility:hidden!important}
+@media(max-width:1100px){#portLinks{width:min(42vw,470px);margin-right:5vw}}
+@media(max-width:890px){#portLinks{width:46vw}#frequencies a{padding:12px 7px}#portLinks a{gap:13px}#dockActions{gap:8px}#dockActions button{font-size:.875rem}}
+@media(max-aspect-ratio:1/1),(max-width:680px) and (min-height:540px){
+ #portInterior{background:linear-gradient(180deg,#030509aa,transparent 20%,#04090f45 28%,#03080cda 48%,#03070bfd 87%),#03070b var(--art-arcade) 32% top/auto 65% no-repeat}
+ #portLinks{width:min(87vw,550px);padding:max(26vh,132px) 0 max(26px,env(safe-area-inset-bottom));margin:auto auto 0}
+ #stage.moored:not(.charted) #find:not(:focus-within){visibility:hidden}
+ #portName{margin:16px 0 26px}
+ #frequencies{margin-top:14px}#dockActions{margin-top:23px}
+ #frequencies a{padding:13px 9px}#exchange{padding:14px 15px}
+}
+@media(max-height:700px){#portName{margin:12px 0 20px}#frequencies{margin-top:10px}#dockActions{margin-top:19px}#frequencies a{padding:9px 10px}}
+@media(max-height:540px) and (min-aspect-ratio:1/1){
+ #portLinks{width:89%;display:grid;grid-template-columns:42% 50%;column-gap:8%;align-items:center;margin:auto;padding:82px 0 20px}
+ #portLinks .maker{align-self:end}
+ #portName{margin:8px 0 14px}#frequencies{grid-column:2;grid-row:1/4;margin:0}#exchange{align-self:start;padding:10px 12px}
+ #dockActions{grid-column:1/-1;margin:13px 0 0}
+ #portInterior{background-image:linear-gradient(110deg,#05080e88,#05080ed4),var(--art-arcade)}
+}
+@media(max-width:360px){#dockActions #backBloom{padding:0 12px}#dockActions button{gap:6px;font-size:.83rem}#portLinks small{font-size:.8rem}#frequencies a{font-size:.93rem}}
+
+#inspectPilot{display:block;position:absolute;z-index:5;pointer-events:auto;cursor:zoom-in;touch-action:pan-y;border-radius:20px}
+#flightSources{line-height:1.5;color:#bac6d6}
+#inspectPilot:focus-visible{outline:2px solid #fff9}
+#stage.transit #inspectPilot{display:none}
+#stage.transit #port{pointer-events:none}
+#stage:not(.moored) #port{pointer-events:none}
+#stage.moored>#garage,#stage.moored>#chapters,#stage.moored>#route,#stage.moored>#return,#stage.moored>#walkHint,#stage.moored>#scrollCue,#stage.moored>#inspectPilot,#stage.moored>#landing{display:none}
+#stage.moored #head{background:none}
+#stage.charted>#port{display:none}
+#stage #photoHangar{transform:translateZ(0)}
+#sound[data-playing=true] .meter i{animation:sound .78s infinite alternate;background:var(--orange)}
+#sound[data-playing=true] .meter i:nth-child(2){animation-delay:-.21s}
+#sound[data-playing=true] .meter i:nth-child(3){animation-delay:-.56s}
+#sound[data-playing=true] .meter i:nth-child(4){animation-delay:-.74s}
+#sound[data-playing=true] .meter i:nth-child(5){animation-delay:-.10s}
+#sound[data-playing=true] .meter i:nth-child(6){animation-delay:-.64s}
+@media (min-aspect-ratio:1/1) and (max-width:1330px){#stage #soundLabel{display:none}}
+@media(max-aspect-ratio:1/1){#stage #head #sound{display:inline-flex}}
+@media(max-width:400px){#stage #timerBtn span{display:none}}
+@media(max-height:520px){#starGate{top:29%}}
+#photoHangar:before{inset:-10%;background:var(--ship-photo,none) 50% 50%/cover;filter:blur(32px) brightness(.42)}
+#photoHangar{background:#03070c}
+#photoHangar img{height:min(100%,54vw);top:50%;translate:0 -50%;object-position:49% 50%;mask-image:linear-gradient(to right,transparent,#000 38%),linear-gradient(transparent,#000 17%,#000 82%,transparent);mask-composite:intersect}
+#orbit{mask-image:linear-gradient(transparent,#000 14%,#000 76%,transparent)}
+#orbitalPhoto{bottom:-17%}
+#photoZoom:has(img[alt="Комплект Palatino Mark I"]) img{height:min(78dvh,144vw)}
+#photoZoom:has(img[alt="Комплект Palatino Mark I"]){width:min(60vh,93vw)}
+@media(max-aspect-ratio:1/1),(max-width:680px) and (min-height:540px){
+ #photoHangar img{height:min(58%,max(73vw,36vh));top:54.6%;object-position:45% 50%;mask-image:linear-gradient(transparent,#000 17%,#000 80%,transparent)}
+ #photoHangar:before{filter:blur(30px) brightness(.46)}
+ #photoHangar:after{background:linear-gradient(#03070ccc,#03070c44 32%,transparent 46%,transparent 68%,#03070c60 80%,#03070cd9)}
+}
+@media(min-aspect-ratio:1/1) and (max-width:810px){#stage #head #sound{min-width:23px}}
+@media(max-height:700px) and (max-aspect-ratio:1/1){#portLinks{padding-top:120px}}
+@media(max-height:480px) and (min-aspect-ratio:1/1){#portLinks{padding-top:73px}#portLinks small{margin-top:2px;font-size:.81rem}#portLinks a{gap:9px}#frequencies a,#exchange{padding:7px 10px}#portName{margin:8px 0 15px}}
+
+
+:root{--art-station:url(assets/station.webp)}
+:root{--art-arcade:url(assets/arcade.webp)}

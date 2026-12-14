@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030508">
+<title>Afterlife · Star Citizen — Блум и Orbituary</title>
+<meta name="description" content="Магазины, цены, добыча и задания Star Citizen на карте Stanton, Pyro и Nyx. Интерактивный ангар и полёт к Блуму. Фан-проект Afterlife.">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/orbit.webp" as="image">
+<link rel="preload" href="assets/ship0.webp" as="image">
+<link rel="stylesheet" href="style.css?v=orbit3">
+<script defer src="fleet.js?v=orbit3"></script>
+<script defer src="raster.js?v=orbit3"></script>
+<script defer src="models.js?v=orbit3"></script>
+<script defer src="surface.js?v=orbit3"></script>
+<link rel="stylesheet" href="atlas.css?v=orbit3">
+<script defer src="catalog.js?v=orbit3"></script>
+<script defer src="market.js?v=orbit3"></script>
+<script defer src="chart.js?v=orbit3"></script>
+<script defer src="discover.js?v=orbit3"></script>
+<script defer src="photo-index.js?v=orbit3"></script>
+<script defer src="photos.js?v=orbit3"></script>
+<script defer src="app.js?v=orbit3"></script>
+<script defer src="atlas.js?v=orbit3"></script>
+<script defer src="events.js?v=orbit3"></script>
+<link rel="stylesheet" href="events.css?v=orbit3">
+<link rel="stylesheet" href="orbituary.css?v=orbit3">
+<link rel="stylesheet" href="touch.css?v=orbit3">
+<link rel="preload" href="assets/gladius.webp" as="image" fetchpriority="high">
+<script defer src="ready.js?v=orbit3"></script>
+</head>
+
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="external-page" viewBox="0 0 24 24"><path d="M12 5H5v14h14v-7M14 3h7v7m0-7L10 14"/></symbol>
+ <symbol id="discord-symbol" viewBox="0 0 24 24">
+  <path stroke="none" fill="currentColor" fill-rule="evenodd" d="M20.3 4.7A19 19 0 0 0 15.6 3l-.6 1.3a18 18 0 0 0-6 0L8.4 3a19 19 0 0 0-4.7 1.7Q.2 9.7.5 17.3a17 17 0 0 0 5.8 3l1.2-2a11 11 0 0 1-1.9-.94l.46-.38c3.94 1.82 7.94 1.82 11.88 0l.46.38a11 11 0 0 1-1.9.94l1.2 2a17 17 0 0 0 5.8-3Q23.8 9.7 20.3 4.7ZM7 12.35a1.94 2.26 0 1 1 3.88 0 1.94 2.26 0 1 1-3.88 0Zm6.12 0a1.94 2.26 0 1 1 3.88 0 1.94 2.26 0 1 1-3.88 0Z"/>
+ </symbol>
+ <symbol id="ic-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+ <symbol id="ic-close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+ <symbol id="ic-prev" viewBox="0 0 24 24"><path d="m14.7 5.2-6.8 6.8 6.8 6.8"/></symbol>
+ <symbol id="ic-next" viewBox="0 0 24 24"><path d="m9.3 5.2 6.8 6.8-6.8 6.8"/></symbol>
+ <symbol id="ic-max" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+ <symbol id="ic-min" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/></symbol>
+ <symbol id="ic-orbit" viewBox="0 0 36 28"><path d="M9 8a12 12 0 0 1 19 1M9 20a12 12 0 0 0 18 0"/><path d="M18 18C7 18 1 16 1 12.8 1 10 5 8.6 9 8M27 8c5 1 8 2.4 8 4.8 0 2.9-4.9 4.6-12.8 5M15 14.5l4 3.5-4 3.5"/></symbol>
+ <symbol id="ic-model" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></symbol>
+ <symbol id="ic-tg" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21.52 3.15c.93-.4 1.65.14 1.35 1.55L19.6 20.14c-.25 1.1-.9 1.37-1.83.82l-5.01-3.69-2.42 2.32c-.27.26-.48.47-.98.47l.36-5.1L19 6.58c.4-.36-.08-.55-.61-.19L6.93 13.61l-4.94-1.54c-1.07-.33-1.1-1.07.22-1.59z"/></symbol>
+ <symbol id="ic-yt" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M12 4c-9 0-10 1-10.6 2.5C.6 9 .6 15 1.4 17.5 2 19 3 20 12 20s10-1 10.6-2.5c.8-2.5.8-8.5 0-11C22 5 21 4 12 4ZM10 8.45l6 3.55-6 3.55z"/></symbol>
+ <symbol id="ic-reset" viewBox="0 0 24 24"><path d="M3 5v6h6M3.3 10a8.6 8.6 0 1 1 1.9 8"/></symbol>
+</svg>
+<div id="space" aria-hidden="true"></div>
+<audio id="levski" preload="none" playsinline></audio>
+<main id="stage">
+ <div id="sky" class="layer" aria-hidden="true">
+  <div id="pyro" class="layer"></div>
+  <div id="orbit" class="layer"></div>
+  <div id="horizon" class="layer"></div>
+  <div id="shade" class="layer"></div>
+  <canvas id="stars" class="layer"></canvas>
+  <div id="mist" class="layer"></div>
+ </div>
+ <header id="head">
+  <button type="button" class="brand" data-go="0" aria-label="Star Citizen — к кораблям"><img src="assets/mark.svg" alt=""><span id="brandName">STAR CITIZEN</span></button>
+  <div id="find">
+   <div class="field"><svg><use href="#ic-search"/></svg><input id="query" type="search" enterkeyhint="search" autocorrect="off" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="Поиск кораблей, предметов и мест" aria-label="Поиск кораблей, предметов и мест" role="combobox" aria-controls="matches" aria-expanded="false" aria-autocomplete="list"><kbd>/</kbd><button class="clear" aria-label="Закрыть поиск"><svg><use href="#ic-close"/></svg></button></div>
+   <div id="matches" role="listbox" hidden></div>
+  </div>
+  <div class="actions">
+   <button id="timerBtn" title="Executive Hangar" aria-haspopup="dialog"><i></i><span>PYAM</span><strong id="timerMini">00:00:00</strong></button>
+   <button id="mobileLeave" type="button"><svg><use href="#ic-close"/></svg>Закрыть карту</button>
+   <button id="sound" type="button" aria-controls="radio" aria-haspopup="dialog" aria-expanded="false" aria-label="Музыкальный плеер"><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span id="soundLabel">Плеер</span></button>
+   <button id="hamburger" aria-controls="navigation" aria-expanded="false" aria-label="Меню"><span></span><span></span></button>
+  </div>
+ </header>
+ <section id="atlas" hidden aria-label="Каталог и звёздная карта">
+  <div id="atlasStars" aria-hidden="true"></div>
+  <div class="workspace">
+   <aside class="profile">
+    <div class="sectionLead"><span class="slashes"></span><span id="itemGroup">Предмет</span></div>
+    <h2 id="itemName" tabindex="-1"></h2>
+    <div id="itemMaker"></div>
+    <div id="turntable">
+     <button id="openStill" aria-label="Увеличить фотографию" hidden><img id="still" referrerpolicy="no-referrer" alt=""></button>
+     <span id="imageHint">Поиск фото…</span>
+    </div>
+    <div class="itemLinks"><button id="picture" hidden>Увеличить</button><button id="hangar" hidden>В ангар</button></div>
+    <p id="photoState" aria-live="polite"></p>
+    <div id="priceCaption"></div><div id="priceMain"></div>
+    <div id="traits"></div><div id="description"></div><div id="itemFoot"></div>
+   </aside>
+   <div id="skyMap">
+    <nav id="viewTabs" aria-label="Системы">
+     <button data-sector="" aria-current="true">Все</button><button data-sector="Stanton">Stanton</button><button data-sector="Pyro">Pyro</button><button data-sector="Nyx">Nyx</button>
+    </nav>
+    <div id="plot" role="group" tabindex="0" aria-label="Карта систем. Для масштаба используй плюс, минус или колесо мыши. Перемещение стрелками или перетаскиванием.">
+     <svg id="mapView" xmlns="http://www.w3.org/2000/svg"></svg><div id="pinInfo" hidden></div>
+    </div>
+    <div id="chartTools"><span id="tipMap">Выбери систему на карте</span><div class="zoomGroup">
+     <button id="minus" aria-label="Отдалить" title="Отдалить">−</button>
+     <button id="recenter" aria-label="По центру" title="По центру"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></svg></button>
+     <button id="plus" aria-label="Приблизить" title="Приблизить">+</button>
+    </div></div>
+   </div>
+   <aside id="vendors">
+    <div id="tabsOffer"><button id="listSales">Магазины</button><button id="listLoot" hidden>Добыча</button><button id="listQuests">Задания</button></div>
+    <div class="vendorButtons"><span id="placeScope"></span><button id="sortOrder">По цене</button></div>
+    <div id="offerRows" aria-live="polite"></div>
+    <div id="priceProvenance"><span id="patchMark">Срез 4.10.3</span><button id="sources">Источники</button></div>
+   </aside>
+  </div>
+  <button id="leaveMap" type="button" aria-label="Закрыть карту"><svg><use href="#ic-close"/></svg>Закрыть карту</button>
+  <div id="captionMap">Схема орбит · без масштаба</div>
+ </section>
+ <div id="photoHangar" hidden><img alt="" referrerpolicy="no-referrer" draggable="false"></div>
+ <div id="garage">
+  <div id="headline" aria-live="polite">
+   <p class="maker"><span class="slashes" aria-hidden="true"></span><span id="make">Aegis Dynamics</span></p>
+   <h1 id="shipTitle">GLADIUS</h1>
+   <div class="type"><span id="role">Лёгкий истребитель</span><button id="model" type="button" title="О модели и загрузка 3D-файла"><svg><use href="#ic-model"/></svg><span>Демо-модель</span></button></div>
+   <div id="pager">
+    <button class="circle" id="prev" aria-label="Предыдущий корабль"><svg><use href="#ic-prev"/></svg></button>
+    <button class="circle" id="next" aria-label="Следующий корабль"><svg><use href="#ic-next"/></svg></button>
+    <div id="count"><b>01</b><span><i></i></span>04</div>
+    <button id="whereGet" type="button">Где взять<svg><use href="#ic-next"/></svg></button>
+   </div>
+  </div>
+  <nav id="ships" aria-label="Корабли">
+   <button aria-pressed="true" aria-label="Gladius" data-ship="0"><img src="assets/thumb0.webp" alt=""><span>Gladius</span></button>
+   <button aria-pressed="false" aria-label="F7A Hornet Mk II" data-ship="1"><img src="assets/thumb1.webp" alt=""><span>Hornet</span></button>
+   <button aria-pressed="false" aria-label="Sabre" data-ship="2"><img src="assets/thumb2.webp" alt=""><span>Sabre</span></button>
+   <button aria-pressed="false" aria-label="350R" data-ship="3"><img src="assets/thumb3.webp" alt=""><span>350R</span></button>
+  </nav>
+  <div class="viewer-actions">
+   <button id="switchView" type="button" hidden>Фото</button><span id="dragHint"><svg viewBox="0 0 36 28"><use href="#ic-orbit"/></svg><span>Зажми и вращай</span></span>
+   <button class="circle" id="reset" title="Вернуть исходный ракурс" aria-label="Вернуть исходный ракурс" hidden><svg><use href="#ic-reset"/></svg></button>
+   <button class="circle" id="expand" title="Развернуть модель" aria-label="Развернуть модель"><svg><use href="#ic-max"/></svg></button>
+  </div>
+ </div>
+ <div id="track" aria-hidden="true"></div>
+ <canvas id="groundFX" class="layer" aria-hidden="true"></canvas>
+ <div id="vehicle">
+  <div id="flames" aria-hidden="true"><b></b><b></b><b></b></div>
+  <div id="imagePlane">
+   <img id="firstPaint" src="assets/ship0.webp" alt="" draggable="false" fetchpriority="high">
+   <canvas id="hull" width="1" height="1" aria-hidden="true"></canvas>
+  </div>
+ </div>
+ <div id="grab" tabindex="0" role="group" aria-label="Повернуть 3D-модель мышью или стрелками. Двойной щелчок возвращает исходный ракурс."></div>
+ <div id="chapters">
+  <article class="chapter bulletin" data-at="1.45">
+   <p class="maker"><span class="slashes"></span>Сводка · 13 декабря 2026</p>
+   <h2>Новости вселенной</h2>
+   <div class="dispatch">
+    <a target="_blank" rel="noopener noreferrer" href="https://robertsspaceindustries.com/en/comm-link/transmission/21481-This-Week-In-Star-Citizen"><time>5.0 PTU</time><span>Тестирование Alpha 5.0 открыто для всех волн PTU</span></a>
+    <a target="_blank" rel="noopener noreferrer" href="https://robertsspaceindustries.com/en/comm-link/transmission/21470-Twitch-Drops-Luminalia-2956"><time>до 02 янв</time><span>Twitch Drops · свитеры за 2 и 4 часа просмотра</span></a>
+    <a target="_blank" rel="noopener noreferrer" href="https://robertsspaceindustries.com/en/Luminalia-2956-Spirit-of-Tsikti-Efanga-Contest"><time>до 11 янв</time><span>Конкурс скриншотов Spirit of Tsikti Efanga</span></a>
+    <a target="_blank" rel="noopener noreferrer" href="https://robertsspaceindustries.com/en/comm-link/transmission/21481-This-Week-In-Star-Citizen"><time>23 янв</time><span>Daymar Rally 2957 · гонка по поверхности Деймара</span></a>
+   </div>
+   <a class="readRSI" href="https://robertsspaceindustries.com/en/comm-link" target="_blank" rel="noopener noreferrer">Все новости RSI ↗</a>
+  </article>
+  <article class="chapter right bulletin" id="holiday" data-at="2.77">
+   <p class="maker"><span class="slashes"></span>Декабрь 2026 <b id="giftNumber"></b></p>
+   <h2>Luminalia 2956</h2>
+   <p id="giftTime">По одному подарку в 19:00 МСК · 16:00 UTC</p>
+   <nav id="giftCalendar" aria-label="Адвент-календарь RSI, 10–22 декабря 2026"></nav>
+   <a class="readRSI" target="_blank" rel="noopener noreferrer" href="https://robertsspaceindustries.com/en/comm-link/transmission/21461-Luminalia-2956">Забрать подарки на RSI ↗</a>
+  </article>
+  <article class="chapter bulletin" data-at="4.09">
+   <p class="maker"><span class="slashes"></span>Календарь релизов</p>
+   <h2>Squadron 42</h2>
+   <strong class="season">II квартал 2027</strong>
+   <p>RSI планирует выпуск с апреля по июнь. Точный день пока не объявлен.</p>
+   <a class="readRSI" target="_blank" rel="noopener noreferrer" href="https://support.robertsspaceindustries.com/hc/en-us/articles/360042914633-Where-can-I-download-Squadron-42">Статус релиза на RSI ↗</a>
+  </article>
+  <article class="chapter right" data-at="5.41" id="social">
+   <p class="maker"><span class="slashes"></span>Канал связи</p>
+   <h2>Afterlife</h2>
+   <div class="networks">
+    <a target="_blank" rel="noopener noreferrer" href="https://t.me/RickPrimeOmegaDevice"><svg><use href="#ic-tg"/></svg><span>Telegram<small>@RickPrimeOmegaDevice</small></span></a>
+    <a target="_blank" rel="noopener noreferrer" href="https://youtube.com/@afterlifecitizen?si=oy0F8kibNjEiF6H5"><svg><use href="#ic-yt"/></svg><span>YouTube<small>@afterlifecitizen</small></span></a>
+   </div>
+  </article>
+ </div>
+ <div id="landing"><span class="maker"><span class="slashes"></span>Пайро III</span><strong>Блум</strong></div>
+ <div id="motto" lang="en" aria-label="EVERYTHING IS POSSIBLE"></div>
+ <canvas id="walker" class="layer" aria-hidden="true"></canvas>
+ <button id="scrollCue" type="button" data-go="1.45"><span class="mouse"></span><span id="scrollLabel">Листай вниз</span></button>
+ <nav id="route" aria-label="Разделы полёта">
+  <button data-go="0" aria-label="Ангар"></button>
+  <button data-go="1.45" aria-label="Новости"></button>
+  <button data-go="2.77" aria-label="Адвент-календарь"></button>
+  <button data-go="4.09" aria-label="Squadron 42"></button>
+  <button data-go="5.41" aria-label="Соцсети"></button>
+  <button data-go="7.45" aria-label="Посадка"></button>
+  <button data-go="end" aria-label="Финал"></button>
+ </nav>
+ <div id="walkHint"><span class="scroll-line"></span>Листай дальше</div>
+ <button id="return" data-go="0"><svg><use href="#ic-reset"/></svg>Вернуться в ангар</button>
+ <button type="button" id="starGate" aria-label="Взлететь к Orbituary" hidden></button>
+<div id="skyPort" aria-hidden="true" hidden>
+ <div id="orbitalPhoto"></div>
+ <div id="dockHall"></div>
+ <div id="approachTitle"><span class="maker"><span class="slashes"></span>Пайро III · Блум</span><strong>Orbituary</strong></div>
+</div>
+<button id="skipApproach" type="button" hidden>Пропустить</button>
+<section id="port" aria-labelledby="portName" hidden>
+ <div id="portInterior"></div>
+ <div id="portLinks">
+  <p class="maker"><span class="slashes"></span>Торговая палуба</p>
+  <h2 tabindex="-1" id="portName" aria-label="Orbituary">ORBITUARY</h2>
+  <a id="exchange" href="https://uexcorp.space/marketplace/home/" target="_blank" rel="noopener noreferrer">
+   <svg viewBox="0 0 24 24"><path d="M3 9h18m-17 3v8h16v-8M2 9l2.8-5h14.4L22 9a3 3 0 0 1-5 2 3.5 3.5 0 0 1-5 0 3.5 3.5 0 0 1-5 0 3 3 0 0 1-5-2ZM9.5 20v-5h5v5"/></svg>
+   <span><b>UEX Marketplace</b><small>Рынок игроков</small></span><svg class="elsewhere"><use href="#external-page"/></svg>
+  </a>
+  <nav id="frequencies" aria-label="Сообщество Star Citizen">
+   <a href="https://discord.com/invite/starcitizenru" target="_blank" rel="noopener noreferrer"><svg class="discordMark"><use href="#discord-symbol"/></svg><span>Star Citizen на русском<small>Discord · RU</small></span><svg class="elsewhere"><use href="#external-page"/></svg></a>
+   <a href="https://discord.com/invite/starcitizen" target="_blank" rel="noopener noreferrer"><svg class="discordMark"><use href="#discord-symbol"/></svg><span>r/starcitizen<small>Discord · EN</small></span><svg class="elsewhere"><use href="#external-page"/></svg></a>
+   <a href="https://robertsspaceindustries.com/spectrum/community/SC" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M3 4h18v13H11l-5 4v-4H3zM7 10.5h.02M11.9 10.5h.02M17 10.5h.02" stroke-width="1.8"/></svg><span>Spectrum<small>Официальный форум и чат CIG</small></span><svg class="elsewhere"><use href="#external-page"/></svg></a>
+  </nav>
+  <div id="dockActions"><button type="button" id="backBloom"><svg><use href="#ic-reset"/></svg>На Блум</button>
+   <button id="orbitalMarket"><svg><use href="#ic-search"/></svg>Магазины станции</button>
+  </div>
+ </div>
+</section>
+<button type="button" id="inspectPilot" aria-label="Рассмотреть броню пилота" hidden></button>
+ <aside id="navigation" hidden>
+  <nav aria-label="Меню">
+   <button data-go="0">Ангар</button>
+   <button data-go="1.45">Новости</button>
+   <button data-go="2.77">Календарь Luminalia</button>
+   <button data-go="4.09">Squadron 42</button>
+   <button id="timerMenu">Таймер Executive Hangar</button>
+   <button data-go="5.41">Мои соцсети</button>
+   <button data-go="7.45">Посадка</button>
+   <button id="openMap">Карта и цены</button>
+   <button id="manage">Модели кораблей</button>
+  </nav>
+  <div class="navlinks"><a target="_blank" rel="noopener noreferrer" href="https://t.me/RickPrimeOmegaDevice"><svg><use href="#ic-tg"/></svg>Telegram</a><a target="_blank" rel="noopener noreferrer" href="https://youtube.com/@afterlifecitizen?si=oy0F8kibNjEiF6H5"><svg><use href="#ic-yt"/></svg>YouTube</a></div>
+  <a class="source" href="https://robertsspaceindustries.com/en/comm-link" rel="noopener noreferrer" target="_blank">Официальные новости RSI</a>
+  <p>Неофициальный фан-проект Afterlife<br>Музыка и эффекты · <button type="button" id="menuRadio">Плеер</button></p>
+ </aside>
+ <button id="scrim" tabindex="-1" aria-label="Закрыть меню" hidden></button>
+</main>
+<section id="radio" role="dialog" aria-label="Музыкальный плеер" hidden>
+ <div class="radio-head">
+  <span class="maker"><span class="slashes"></span>Плеер</span>
+  <span id="audioStatus" role="status"></span>
+  <button id="closeRadio" type="button" aria-label="Закрыть плеер"><svg><use href="#ic-close"/></svg></button>
+ </div>
+ <div class="radio-now">
+  <div class="radio-cover" aria-hidden="true"></div>
+  <div aria-live="polite"><b id="trackTitle"></b><span id="trackArtist"></span></div>
+ </div>
+ <div class="timeline">
+  <input id="seekMusic" type="range" min="0" max="1" value="0" step="0.1" aria-label="Позиция в треке">
+  <span id="runTime">0:00</span><span id="fullTime"></span>
+ </div>
+ <div class="transport">
+  <button id="backSong" aria-label="Предыдущий трек"><svg viewBox="0 0 24 24"><path d="M5 5v14" stroke-width="2.2"/><path fill="currentColor" d="M19 5 8 12l11 7z"/></svg></button>
+  <button id="playSong" aria-label="Воспроизвести"><svg viewBox="0 0 24 24"><path class="go" d="M7.5 4 20 12 7.5 20Z"/><path class="stop" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+  <button id="skipSong" aria-label="Следующий трек"><svg viewBox="0 0 24 24"><path d="M19 5v14" stroke-width="2.2"/><path fill="currentColor" d="m5 5 11 7-11 7z"/></svg></button>
+ </div>
+ <div class="mix"><label for="musicGain">Музыка</label><input id="musicGain" min="0" max="100" step="1" type="range" value="3"><output for="musicGain">3%</output></div>
+ <div class="mix"><label for="windGain">Полёт</label><input id="windGain" min="0" max="100" step="1" type="range" value="12"><output for="windGain">12%</output></div>
+ <div id="queue" role="group" aria-label="Список треков"></div>
+</section>
+
+
+<dialog id="timerSheet" aria-labelledby="timerHeading">
+ <form method="dialog"><button class="circle" aria-label="Закрыть таймер"><svg><use href="#ic-close"/></svg></button></form>
+ <p class="maker"><span class="slashes"></span>Pyro · прогноз</p>
+ <h2 id="timerHeading">Executive Hangar</h2>
+ <button id="pyamLocation">PYAM-EXHANG-0-1 · На карте ↗</button>
+ <div id="timerBody">
+  <div id="signals" role="img"></div>
+  <div id="timerStatus"></div><div id="timerTitle"></div>
+  <strong id="timerValue"></strong><p id="timeStep"></p>
+ </div>
+ <div class="windowHead"><b>Следующие открытия</b><select id="clockZone" aria-label="Часовой пояс"><option value="local">Моё время</option><option value="UTC">UTC</option><option value="Europe/Moscow">МСК</option></select></div>
+ <div id="windowList"></div>
+ <p id="calInfo"></p>
+ <details>
+  <summary>Синхронизация по лампам</summary>
+  <p>Выбери переход и нажми «Сейчас» в момент смены лампы в игре. Поправка сохранится в этом браузере.</p>
+  <div class="setPhase"><select id="lampEvent" aria-label="Событие синхронизации">
+   <option value="0">Загорелись все 5 зелёных</option>
+   <option value="12">Осталось 4 зелёных</option><option value="24">Осталось 3 зелёных</option>
+   <option value="36">Осталось 2 зелёных</option><option value="48">Осталась 1 зелёная</option>
+   <option value="60">Все погасли</option><option value="65">Загорелись 5 красных</option>
+   <option value="89">1 зелёная и 4 красных</option><option value="113">2 зелёных и 3 красных</option>
+   <option value="137">3 зелёных и 2 красных</option><option value="161">4 зелёных и 1 красная</option>
+  </select><button id="adjust">Сейчас</button></div>
+  <button id="resetAnchor">Вернуть расчётное время</button>
+ </details>
+ <p class="timerSource">Зарядка 120 минут · открытие 60 минут · перезапуск 5 минут. Состояние конкретного сервера может отличаться. <a target="_blank" rel="noopener noreferrer" href="https://exec.redline-arsenal.net/">Сверить таймер ↗</a></p>
+</dialog>
+<dialog id="importer" aria-labelledby="modalName">
+ <form method="dialog"><button class="circle" aria-label="Закрыть"><svg><use href="#ic-close"/></svg></button></form>
+ <p class="maker"><span class="slashes"></span>Модель корабля</p>
+ <h2 id="modalName">Gladius</h2>
+ <p id="fileStatus">Фотографии ангара от RSI включены в сайт. В анимации используется прежняя демонстрационная модель.</p>
+ <a id="official" target="_blank" rel="noopener noreferrer">Оригинал на сайте RSI</a>
+ <div class="upload">
+  <p>Свой файл можно использовать и для осмотра, и для полёта. Выбери GLB, glTF или OBJ вместе с его текстурами и файлами BIN или MTL.</p>
+  <label>Куда направлен нос
+  <select id="axis"><option value="-z">Вперёд (−Z)</option><option value="+z">Назад (+Z)</option><option value="-x">Влево (−X)</option><option value="+x">Вправо (+X)</option><option value="+y">Вперёд (+Y), верх по Z</option><option value="-y">Назад (−Y), верх по Z</option></select></label>
+  <button type="button" id="attach"><svg><use href="#ic-model"/></svg>Выбрать 3D-файл</button>
+  <input id="pick" type="file" accept=".glb,.gltf,.bin,.obj,.mtl,.jpg,.jpeg,.png,.webp" multiple hidden>
+  <button id="unload" hidden>Вернуть фото и демо полёта</button>
+  <p id="message" aria-live="polite">Файлы остаются в этом браузере.</p>
+ </div>
+</dialog>
+<dialog id="photoZoom" aria-label="Фотография предмета">
+ <form method="dialog"><button class="circle" aria-label="Закрыть фотографию"><svg><use href="#ic-close"/></svg></button></form>
+ <img alt="" referrerpolicy="no-referrer"><a target="_blank" rel="noreferrer noopener">Источник ↗</a>
+</dialog>
+<dialog id="sourceSheet" aria-labelledby="sourceTitle">
+ <form method="dialog"><button class="circle" aria-label="Закрыть"><svg><use href="#ic-close"/></svg></button></form>
+ <p class="maker"><span class="slashes"></span>Star Citizen</p>
+ <h2 id="sourceTitle">Источники</h2><p id="snapshotInfo"></p>
+ <p>Цены указаны в aUEC за единицу товара или 1 SCU груза. Сообщения игроков могут устареть. Наличие товара и появление заданий зависят от сервера, репутации и патча.</p>
+ <ul>
+  <li><a href="https://verse-base.com/items.html" target="_blank" rel="noopener noreferrer">VerseBase</a> · варианты, награды, места добычи и <a href="https://verse-base.com/missionen.html" target="_blank" rel="noopener noreferrer">регионы заданий</a></li>
+  <li><a href="https://www.citadelsc.com/en/trade?view=table" target="_blank" rel="noopener noreferrer">Citadel</a> · торговые терминалы и цены грузов за 1 SCU</li>
+  <li><a href="https://uexcorp.space/vehicles/home/list/in_game_sell/" target="_blank" rel="noopener noreferrer">UEX</a> · корабли и техника</li>
+  <li><a href="https://everark-sc.com/en/locations" target="_blank" rel="noopener noreferrer">EverArk</a> и <a href="https://cculadder.com/items/" target="_blank" rel="noopener noreferrer">CCU Ladder</a> · ассортимент и цены</li>
+  <li><a href="https://cculadder.com/missions/" target="_blank" rel="noopener noreferrer">Контракты</a>, <a href="https://cculadder.com/blueprints/" target="_blank" rel="noopener noreferrer">чертежи</a>, <a href="https://everark-sc.com/en/wikelo" target="_blank" rel="noopener noreferrer">обмен у Викело</a>, <a href="https://www.citadelsc.com/en/gear?source=lootable&amp;view=table" target="_blank" rel="noopener noreferrer">добыча</a> и <a href="https://starcitizen.tools/Guide:Executive_Hangars" target="_blank" rel="noopener noreferrer">Executive Hangars</a></li>
+  <li><a href="https://starcitizen.tools/Stanton_system" target="_blank" rel="noopener noreferrer">Stanton</a>, <a href="https://starcitizen.tools/Pyro_system" target="_blank" rel="noopener noreferrer">Pyro</a>, <a href="https://starcitizen.tools/Nyx_system" target="_blank" rel="noopener noreferrer">Nyx</a> и <a href="https://cculadder.com/locations/" target="_blank" rel="noopener noreferrer">объекты</a></li>
+  <li id="flightSources">Фотографии ангара · <a target="_blank" rel="noopener noreferrer" href="https://robertsspaceindustries.com/en/pledge/ships">RSI</a>. <a href="https://starcitizen.tools/File:Orbituary_above_bloom.jpg" target="_blank" rel="noopener noreferrer">Orbituary над Блумом</a> · Fredrik Maribo. <a href="https://robertsspaceindustries.com/community-hub/post/life-aboard-orbituary-station-WczCK0bXxAbRs" target="_blank" rel="noopener noreferrer">Коридор станции</a> · LoKEY1737. <a href="https://robertsspaceindustries.com/community-hub/post/6-k-first-impressions-of-pyro-wallpaper-21-9-lNaynkbgXMhql" target="_blank" rel="noopener noreferrer">Торговый ряд Пайро</a> · MaluhTV.</li>
+ </ul>
+ <p>Положение объектов на схеме условное. Фотографии четырёх кораблей и брони Palatino Mark I загружаются с этого сайта. Остальные фотографии загружаются из RSI и энциклопедий Star Citizen. Изображения игры © Cloud Imperium Rights LLC и Cloud Imperium Rights Ltd. Фан-сайт не связан с Cloud Imperium Games.</p>
+ <button id="reloadMarket"><svg><use href="#ic-reset"/></svg>Обновить цены из UEX</button>
+ <p id="refreshState" aria-live="polite">Запрашиваются два прайса. Поисковые запросы не передаются в UEX.</p>
+</dialog>
+<div id="startup" role="status">
+ <div>
+  <strong><img src="assets/mark.svg" width="46" height="46" alt="">STAR CITIZEN</strong>
+  <p id="startupText">Загружаем ангар и карту…</p>
+  <noscript><p>Для поиска и полёта нужен JavaScript. Открой сайт в браузере с поддержкой JavaScript.</p></noscript>
+  <div class="slow"><p>Если загрузка остановилась, обнови страницу или открой ссылку в Safari.</p><a href="./">Повторить загрузку</a></div>
+ </div>
+</div>
+</body></html>

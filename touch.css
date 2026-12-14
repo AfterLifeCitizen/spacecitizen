@@ -1,0 +1,65 @@
+/* Avoid presenting controls that haven't been bound yet. */
+#startup{position:fixed;inset:0;display:grid;place-items:center;overflow:auto;z-index:45;padding:38px 7vw;background:linear-gradient(115deg,#03070cf0,#05091199),url(assets/orbit.webp) 50% 50%/cover}
+#startup>div{max-width:29rem;line-height:1.55}
+#startup strong{display:flex;align-items:center;gap:14px;letter-spacing:.14em;font-size:1.24rem}
+#startup p{color:#d6e0ea;margin:17px 0}
+#startup a{display:inline-flex;padding:12px 19px;background:#ff7946;color:#11171d;text-decoration:none;font-weight:650;border-radius:8px}
+#startup .slow{opacity:0;animation:showRetry .24s 9s forwards}
+@keyframes showRetry{to{opacity:1}}
+body:not(.ready) #stage{visibility:hidden}
+body:not(.ready) #space{height:100vh}
+body.ready #startup{display:none}
+@media(prefers-reduced-motion:reduce){#startup .slow{opacity:1}}
+/* Keep the browser's native scrolling and text entry. */
+#query{-webkit-user-select:text;user-select:text;touch-action:auto;appearance:none;-webkit-appearance:none}
+#matches .result{touch-action:manipulation;min-height:48px}
+#matches,#radio,#port,#atlas,#navigation{-webkit-overflow-scrolling:touch}
+#matches{max-height:min(442px,51dvh,var(--available-search,100vh))}
+#stage:not(.transit):not(.focus){touch-action:auto}
+#stage:not(.focus) #grab{touch-action:pan-y pinch-zoom}
+@media (any-pointer:coarse),(max-width:1024px){
+ #head #query{font-size:16px}
+ #head .actions #sound,#head .actions #hamburger,#head .actions #timerBtn{min-height:44px}
+ #head .actions #sound{min-width:40px}
+ #matches .result{padding:10px 11px}
+ #matches .result .resultText{font-size:1rem}
+ #matches .result small{font-size:.83rem}
+ .field .clear{width:34px;height:40px}
+ #stage #matches{max-height:min(51dvh,var(--available-search,100vh))}
+ #matches,#navigation,#port,#atlas{touch-action:pan-y pinch-zoom}
+ #stage.charted #plot{touch-action:none}
+ #head{left:max(var(--edge),env(safe-area-inset-left));right:max(var(--edge),env(safe-area-inset-right))}
+ #head #query::placeholder{text-overflow:ellipsis}
+ #queue button{min-height:48px}
+}
+@media(max-aspect-ratio:1/1),(max-width:680px) and (min-height:540px){
+ :root{--bottom:max(25px,calc(env(safe-area-inset-bottom) + 10px))}
+ #stage:not(.charted) #head #query{font-size:16px}
+ #stage:not(.charted) #head #find{max-width:100%}
+ #stage.charted #head #timerBtn span{display:none}
+ #stage.charted #head .actions{gap:9px}
+ #stage.charted #head #sound{display:inline-flex}
+ #stage:not(.charted) #head .actions{gap:11px}
+}
+@media(max-width:365px){
+ #stage #head .actions{gap:6px}
+ #stage #head #timerBtn span{display:none}
+ #stage #head .field{gap:9px}
+ #stage.charted #head #sound{display:none}
+ #scrollCue{gap:5px}
+}
+@media(max-width:875px) and (min-aspect-ratio:1/1){
+ #stage #head .actions{gap:8px}
+ #stage #head .field{gap:8px}
+ #stage #head #find{width:35vw;left:45%}
+ #stage #head #brandName svg{width:104px}
+ #stage #head #sound{min-width:31px}
+ #stage #head .field input{font-size:16px}
+ #stage #head #timerBtn span{display:none}
+}
+@media(max-width:740px) and (min-aspect-ratio:1/1){
+ #stage #head #brandName{display:none}
+ #stage #head #find{left:36%;width:43%}
+ #stage.charted #head #find{width:100%;left:50%}
+}
+@media(max-width:680px) and (min-height:540px) and (min-aspect-ratio:1/1){#stage #head #find{width:100%;left:50%}}
